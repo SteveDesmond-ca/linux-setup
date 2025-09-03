@@ -11,15 +11,15 @@ ga() {
 }
 
 dna() {
-        find * -name *.sln -type f \
-                | grep -v node_modules \
-                | grep -v bin \
-                | xargs -I % bash -c \
-                        " \
-                                echo && \
-                                echo % && \
-                                dotnet $* % \
-                        "
+	find * -name *.sln -type f \
+		| grep -v node_modules \
+		| grep -v bin \
+		| xargs -I % bash -c \
+			" \
+				echo && \
+				echo % && \
+				dotnet $* % \
+			"
 }
 
 ya() {
@@ -34,9 +34,23 @@ ya() {
 			"
 }
 
-gr() {
-	git l \
-	| grep Bump \
-	| wc -l \
-	| xargs -I % git rebase -i HEAD~%^
+gra() {
+	find * -name .git -type d \
+		| sed 's/\/\.git$//' \
+		| sort \
+		| xargs -I % bash -c \
+			" \
+				echo && \
+				echo % && \
+				git -C % l \
+				| grep Bump \
+				| wc -l \
+				| xargs -I @ bash -c \" \
+					if [[ @ -gt 0 ]]; then \
+						git -C % rebase -i HEAD~@^; \
+					else \
+						echo Already up to date.; \
+					fi \
+				\" \
+			"
 }
