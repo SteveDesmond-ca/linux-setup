@@ -42,6 +42,7 @@ gra() {
 			" \
 				echo && \
 				echo % && \
+				git -C % lh | grep -v \"Update dependencies\" && \
 				git -C % l \
 				| grep Bump \
 				| wc -l \
